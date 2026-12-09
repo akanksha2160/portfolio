@@ -1,66 +1,54 @@
-'use client'
+import { PERSONAL_INFO, PUBLICATIONS } from '@/lib/data'
+import { Reveal, SectionHeading } from '@/components/layout/Reveal'
 
-import { motion } from 'framer-motion'
-import { PUBLICATIONS } from '@/lib/data'
+const STATUS: Record<string, string> = {
+  Accepted: 'bg-sage-soft text-sage',
+  Presented: 'bg-sage-soft text-sage',
+  'Under review': 'bg-[#FBF0D9] text-[#8A5A12]',
+}
 
-function getStatusBadge(status: string) {
-  const badges: Record<string, { bg: string; text: string }> = {
-    'accepted': { bg: 'bg-emerald-50 border border-emerald-200', text: 'text-emerald-700' },
-    'under review': { bg: 'bg-amber-50 border border-amber-200', text: 'text-amber-700' },
-    'conference': { bg: 'bg-blue-light border border-blue-primary/20', text: 'text-blue-primary' },
-  }
-  return badges[status] || badges['accepted']
+function Authors({ text }: { text: string }) {
+  const parts = text.split(PERSONAL_INFO.name)
+  return (
+    <>
+      {parts.map((p, i) => (
+        <span key={i}>
+          {p}
+          {i < parts.length - 1 && <strong className="font-semibold text-ink">{PERSONAL_INFO.name}</strong>}
+        </span>
+      ))}
+    </>
+  )
 }
 
 export function Publications() {
   return (
-    <section id="publications" className="section bg-neutral-bg">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="section-header text-4xl md:text-5xl font-bold text-navy mb-12">
-            Publications & Presentations
-          </h2>
+    <section id="publications" className="section bg-paper-2/60 border-y border-line">
+      <div className="wrap">
+        <SectionHeading eyebrow="04 · Publications" title="Papers & talks" />
 
-          <div className="space-y-6">
-            {PUBLICATIONS.map((pub, idx) => {
-              const badge = getStatusBadge(pub.status)
-              return (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: idx * 0.1 }}
-                  viewport={{ once: true }}
-                  className="bento-card"
-                >
-                  <div className="flex flex-wrap items-start gap-3 mb-3">
-                    <span className={`badge ${badge.bg} ${badge.text}`}>
-                      {pub.status.charAt(0).toUpperCase() + pub.status.slice(1)}
-                    </span>
-                    <span className="text-xs text-neutral-muted bg-neutral-surface-2 border border-neutral-border px-2 py-1 rounded">
-                      {pub.role}
-                    </span>
+        <ul className="divide-y divide-line border-y border-line">
+          {PUBLICATIONS.map((p, i) => (
+            <li key={p.title}>
+              <Reveal delay={i * 0.05} className="grid gap-3 py-8 md:grid-cols-[110px_1fr] md:gap-10">
+                <p className="font-display text-3xl text-ink-faint">{p.year}</p>
+                <div>
+                  <div className="mb-3 flex flex-wrap gap-2">
+                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS[p.status] ?? 'chip'}`}>{p.status}</span>
+                    <span className="chip !py-0.5">{p.role}</span>
                   </div>
-                  <p className="text-neutral-muted font-medium mb-2">
-                    {pub.authors}
+                  <h3 className="font-display text-xl leading-snug text-ink md:text-2xl">{p.title}</h3>
+                  <p className="mt-2 text-sm text-ink-soft">
+                    <Authors text={p.authors} />
                   </p>
-                  <h3 className="font-semibold text-lg text-navy mb-2">
-                    "{pub.title}"
-                  </h3>
-                  <p className="text-neutral-text italic">
-                    {pub.conference} {pub.year}
-                    {pub.note && ` — ${pub.note}`}
+                  <p className="mt-1 text-sm italic text-ink-faint">
+                    {p.venue} · {p.detail}
                   </p>
-                </motion.div>
-              )
-            })}
-          </div>
-        </motion.div>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

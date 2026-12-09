@@ -1,143 +1,80 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { PERSONAL_INFO } from '@/lib/data'
-import { Mail, MapPin, Phone } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowUpRight, Check, Copy, Github, GraduationCap, Linkedin, FileText } from 'lucide-react'
+import { CV_URL, PERSONAL_INFO } from '@/lib/data'
+import { Reveal } from '@/components/layout/Reveal'
+
+const LINKS = [
+  { label: 'LinkedIn', href: PERSONAL_INFO.linkedin, Icon: Linkedin },
+  { label: 'GitHub', href: PERSONAL_INFO.github, Icon: Github },
+  { label: 'Google Scholar', href: PERSONAL_INFO.googleScholar, Icon: GraduationCap },
+  { label: 'Résumé (PDF)', href: CV_URL, Icon: FileText },
+]
 
 export function Contact() {
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const formData = new FormData(e.currentTarget)
-    const email = `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(formData.get('name') as string)} - ${encodeURIComponent(formData.get('subject') as string)}&body=${encodeURIComponent(formData.get('message') as string)}`
-    window.location.href = email
+  const [copied, setCopied] = useState(false)
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(PERSONAL_INFO.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1800)
+    } catch {
+      window.location.href = `mailto:${PERSONAL_INFO.email}`
+    }
   }
 
   return (
-    <section id="contact" className="section bg-neutral-bg">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="section-header text-4xl md:text-5xl font-bold text-navy mb-12">
-            Get In Touch
-          </h2>
+    <section id="contact" className="section">
+      <div className="wrap">
+        <Reveal className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-16 text-paper sm:px-12 md:px-16 md:py-20">
+          <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-berry/40 blur-3xl" />
+          <div aria-hidden className="pointer-events-none absolute -bottom-32 left-10 h-72 w-72 rounded-full bg-sage/30 blur-3xl" />
 
-          <div className="grid md:grid-cols-2 gap-12">
-            {/* Contact Info */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <h3 className="text-2xl font-bold text-navy mb-8">
-                Contact Information
-              </h3>
+          <div className="relative">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60">06 · Contact</p>
+            <h2 className="mt-4 max-w-3xl font-display text-4xl font-normal leading-[1.05] md:text-6xl">
+              Let&apos;s talk about cells, code, or <em className="text-[#E8B4B8]">your next project</em>.
+            </h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/75">
+              Whether you&apos;re a PI with an open position, a fellow researcher, or just curious about the work, my inbox is
+              open. I usually reply within a couple of days.
+            </p>
 
-              <div className="space-y-6">
-                <a
-                  href={`mailto:${PERSONAL_INFO.email}`}
-                  className="flex items-start gap-4 p-5 bg-neutral-surface rounded-lg border border-neutral-border hover:border-cyan-primary hover:shadow-sm transition-all group"
-                >
-                  <Mail className="text-blue-primary flex-shrink-0 mt-1 group-hover:text-cyan-primary group-hover:scale-110 transition-all" size={24} />
-                  <div>
-                    <p className="font-semibold text-navy mb-1">Email</p>
-                    <p className="text-blue-primary hover:text-cyan-primary hover:underline transition-colors">{PERSONAL_INFO.email}</p>
-                  </div>
-                </a>
-
-                <a
-                  href={`tel:${PERSONAL_INFO.phone}`}
-                  className="flex items-start gap-4 p-5 bg-neutral-surface rounded-lg border border-neutral-border hover:border-cyan-primary hover:shadow-sm transition-all group"
-                >
-                  <Phone className="text-blue-primary flex-shrink-0 mt-1 group-hover:text-cyan-primary group-hover:scale-110 transition-all" size={24} />
-                  <div>
-                    <p className="font-semibold text-navy mb-1">Phone</p>
-                    <p className="text-blue-primary hover:text-cyan-primary hover:underline transition-colors">{PERSONAL_INFO.phone}</p>
-                  </div>
-                </a>
-
-                <div className="flex items-start gap-4 p-5 bg-neutral-surface rounded-lg border border-neutral-border">
-                  <MapPin className="text-blue-primary flex-shrink-0 mt-1" size={24} />
-                  <div>
-                    <p className="font-semibold text-navy mb-1">Location</p>
-                    <p className="text-neutral-muted">{PERSONAL_INFO.location}</p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Contact Form */}
-            <motion.form
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              onSubmit={handleSubmit}
-              className="space-y-4"
-            >
-              <h3 className="text-2xl font-bold text-navy mb-8">
-                Send a Message
-              </h3>
-
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-navy mb-2">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  className="w-full px-4 py-2.5 bg-neutral-surface text-neutral-text placeholder:text-neutral-muted border border-neutral-border rounded-lg focus:outline-none focus:border-cyan-primary focus:ring-1 focus:ring-cyan-primary/30 transition-colors"
-                  placeholder="Your name"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-navy mb-2">
-                  Subject
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  required
-                  className="w-full px-4 py-2.5 bg-neutral-surface text-neutral-text placeholder:text-neutral-muted border border-neutral-border rounded-lg focus:outline-none focus:border-cyan-primary focus:ring-1 focus:ring-cyan-primary/30 transition-colors"
-                  placeholder="What is this about?"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-navy mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={5}
-                  className="w-full px-4 py-2.5 bg-neutral-surface text-neutral-text placeholder:text-neutral-muted border border-neutral-border rounded-lg focus:outline-none focus:border-cyan-primary focus:ring-1 focus:ring-cyan-primary/30 transition-colors"
-                  placeholder="Your message..."
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full bg-blue-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-dark hover:shadow-md shadow-sm transition-all duration-300"
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a
+                href={`mailto:${PERSONAL_INFO.email}`}
+                className="group inline-flex items-center gap-2 rounded-full bg-paper px-6 py-3.5 font-semibold text-ink transition-all hover:-translate-y-0.5 hover:bg-white"
               >
-                Send Message
+                {PERSONAL_INFO.email}
+                <ArrowUpRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+              <button
+                onClick={copy}
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-paper/25 px-5 py-3.5 text-sm font-medium text-paper transition-colors hover:border-paper/60"
+                aria-live="polite"
+              >
+                {copied ? <Check size={16} /> : <Copy size={16} />}
+                {copied ? 'Copied!' : 'Copy email'}
               </button>
+            </div>
 
-              <p className="text-xs text-neutral-muted text-center">
-                This form opens your email client. You can also reach me directly at {PERSONAL_INFO.email}
-              </p>
-            </motion.form>
+            <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-paper/15 pt-8">
+              {LINKS.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-paper/75 transition-colors hover:text-paper"
+                >
+                  <Icon size={16} /> {label}
+                </a>
+              ))}
+            </div>
           </div>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   )

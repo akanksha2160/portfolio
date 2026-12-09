@@ -1,151 +1,133 @@
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
-import { PROJECTS } from '@/lib/data'
+import { BASE_PATH, PROJECTS } from '@/lib/data'
 import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { notFound } from 'next/navigation'
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const project = PROJECTS.find(p => p.slug === params.slug)
+  const project = PROJECTS.find((p) => p.slug === params.slug)
   if (!project) return {}
-
-  return {
-    title: `${project.title} | Kumari Akanksha`,
-    description: project.overview,
-  }
+  return { title: `${project.title} · Kumari Akanksha`, description: project.shortDescription }
 }
 
 export async function generateStaticParams() {
-  return PROJECTS.map(project => ({
-    slug: project.slug,
-  }))
+  return PROJECTS.map((p) => ({ slug: p.slug }))
 }
 
-export default function ProjectPage({ params }: { params: { slug: string } }) {
-  const project = PROJECTS.find(p => p.slug === params.slug)
+const TRACKING_SLUG = 'cancer-spheroid-invasion-tracking'
 
-  if (!project) {
-    notFound()
-  }
+export default function ProjectPage({ params }: { params: { slug: string } }) {
+  const idx = PROJECTS.findIndex((p) => p.slug === params.slug)
+  if (idx === -1) notFound()
+  const project = PROJECTS[idx]
+  const next = PROJECTS[(idx + 1) % PROJECTS.length]
+
+  const sections = [
+    { label: 'The question', body: project.overview },
+    { label: 'How I approached it', body: project.methodology },
+    { label: 'Data', body: project.dataset },
+    { label: 'What came out of it', body: project.results },
+  ]
 
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-neutral-bg">
-        {/* Header */}
-        <section className="bg-gradient-to-b from-neutral-surface to-neutral-bg py-12 border-b border-neutral-border">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 text-blue-primary hover:text-navy font-medium mb-6"
-            >
-              <ArrowLeft size={16} />
-              Back to Projects
-            </Link>
+      <main>
+        <header className="wrap pt-10 pb-14">
+          <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-ink-soft hover:text-berry">
+            <ArrowLeft size={16} /> All projects
+          </Link>
 
-            <h1 className="text-5xl font-bold text-navy mb-4">
-              {project.title}
-            </h1>
-            <p className="text-neutral-muted text-lg mb-6">
-              {project.shortDescription}
+          <div className="mt-10 max-w-4xl">
+            <span className="rounded-full bg-berry-soft px-3 py-1 text-xs font-medium text-berry">{project.status}</span>
+            <h1 className="mt-6 font-display text-4xl font-normal leading-[1.05] tracking-tight text-ink md:text-6xl">{project.title}</h1>
+            <p className="mt-6 text-xl leading-relaxed text-ink-soft">
+              <span className="font-display italic text-berry">In short: </span>
+              {project.plain}
             </p>
-
-            <div className="flex flex-wrap gap-3 mb-8">
-              <span className="text-xs font-semibold text-blue-primary uppercase tracking-wider bg-blue-light px-3 py-1 rounded-full">
-                {project.status}
-              </span>
-              {project.technologies.map((tech) => (
-                <span
-                  key={tech}
-                  className="text-sm bg-neutral-surface-2 border border-neutral-border px-3 py-1 rounded-full text-neutral-text"
-                >
-                  {tech}
-                </span>
+            <div className="mt-8 flex flex-wrap gap-2">
+              {project.technologies.map((t) => (
+                <span key={t} className="chip">{t}</span>
               ))}
             </div>
           </div>
+
+          <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+            {Object.entries(project.keyMetrics).map(([k, v]) => (
+              <div key={k} className="bg-paper px-6 py-6">
+                <dt className="text-xs text-ink-faint">{k}</dt>
+                <dd className="mt-2 font-display text-3xl text-ink">{v}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {project.slug === TRACKING_SLUG && (
+            <figure className="mt-10 overflow-hidden rounded-2xl border border-line bg-[#07111f] shadow-soft">
+              <img
+                src={`${BASE_PATH}/images/live-cell-segmentation-tracking.png`}
+                alt="Illustrative visualization of microscopy, cell segmentation contours, and cell identity tracks"
+                className="block h-auto w-full"
+                width={1920}
+                height={1024}
+                loading="lazy"
+              />
+              <figcaption className="px-4 py-3 text-xs text-slate-300">
+                Illustrative visualization made for this portfolio. It is not experimental data or model output.
+              </figcaption>
+            </figure>
+          )}
+        </header>
+
+        <section className="border-t border-line bg-paper-2/60 py-16 md:py-20">
+          <div className="wrap max-w-4xl space-y-12">
+            {sections.map((s, i) => (
+              <div key={s.label} className="grid gap-3 md:grid-cols-[200px_1fr] md:gap-10">
+                <h2 className="font-display text-xl text-ink">
+                  <span className="mr-2 font-mono text-xs text-ink-faint">{String(i + 1).padStart(2, '0')}</span>
+                  {s.label}
+                </h2>
+                <p className="text-lg leading-relaxed text-ink-soft">{s.body}</p>
+              </div>
+            ))}
+
+            {project.slug === TRACKING_SLUG && (
+              <div className="card !p-7">
+                <p className="eyebrow mb-2">Open-source starter</p>
+                <h2 className="font-display text-2xl text-ink">Train and run a 2D baseline</h2>
+                <p className="mt-3 leading-relaxed text-ink-soft">
+                  A compact PyTorch U-Net learns cell foreground and identity embeddings; watershed and gated assignment then
+                  produce instance masks and tracks. It is a separate baseline package and does not reproduce the 3D results
+                  above. Bring your own properly split, annotated sequences.
+                </p>
+                <pre className="mt-5 overflow-x-auto rounded-xl bg-ink p-4 font-mono text-sm leading-6 text-paper/90">
+                  <code>{'pip install -r requirements.txt\npython train.py --train data/train --val data/val --output runs/baseline\npython predict.py --input data/sequence.npz --checkpoint runs/baseline/best.pt --output runs/prediction.npz'}</code>
+                </pre>
+                <a
+                  href="https://github.com/akanksha2160/portfolio/tree/main/research/live-cell-tracking"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary mt-6"
+                >
+                  View the code <ArrowUpRight size={16} />
+                </a>
+              </div>
+            )}
+          </div>
         </section>
 
-        {/* Content */}
-        <section className="py-16">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            {/* Overview */}
+        <section className="wrap py-16">
+          <div className="flex flex-col gap-6 rounded-2xl border border-line p-8 md:flex-row md:items-center md:justify-between">
             <div>
-              <h2 className="text-3xl font-bold text-navy mb-4">
-                Overview
-              </h2>
-              <p className="text-neutral-muted text-lg leading-relaxed">
-                {project.overview}
-              </p>
+              <p className="eyebrow mb-2">Next project</p>
+              <Link href={`/projects/${next.slug}`} className="group inline-flex items-center gap-2 font-display text-2xl text-ink hover:text-berry">
+                {next.title}
+                <ArrowRight size={20} className="transition-transform group-hover:translate-x-1" />
+              </Link>
             </div>
-
-            {/* Key Metrics */}
-            <div>
-              <h2 className="text-3xl font-bold text-navy mb-6">
-                Key Results
-              </h2>
-              <div className="grid md:grid-cols-2 gap-6">
-                {Object.entries(project.keyMetrics).map(([key, value]) => (
-                  <div
-                    key={key}
-                    className="bento-card"
-                  >
-                    <p className="text-neutral-muted text-sm font-semibold uppercase tracking-wider mb-2">
-                      {key}
-                    </p>
-                    <p className="text-3xl font-bold bg-gradient-to-br from-navy to-cyan-primary bg-clip-text text-transparent">
-                      {value}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Methodology */}
-            <div>
-              <h2 className="text-3xl font-bold text-navy mb-4">
-                Methodology
-              </h2>
-              <p className="text-neutral-muted text-lg leading-relaxed">
-                {project.methodology}
-              </p>
-            </div>
-
-            {/* Dataset */}
-            <div>
-              <h2 className="text-3xl font-bold text-navy mb-4">
-                Dataset & Experimental Setup
-              </h2>
-              <p className="text-neutral-muted text-lg leading-relaxed">
-                {project.dataset}
-              </p>
-            </div>
-
-            {/* Results */}
-            <div>
-              <h2 className="text-3xl font-bold text-navy mb-4">
-                Results & Analysis
-              </h2>
-              <p className="text-neutral-muted text-lg leading-relaxed">
-                {project.results}
-              </p>
-            </div>
-
-            {/* Call to Action */}
-            <div className="bg-blue-light border border-blue-primary p-8 rounded-xl">
-              <h3 className="text-2xl font-bold text-navy mb-4">
-                Interested in this research?
-              </h3>
-              <p className="text-neutral-muted mb-6">
-                I'm always happy to discuss research ideas and collaborate with fellow scientists.
-              </p>
-              <a
-                href="#contact"
-                className="inline-block bg-gradient-to-r from-blue-primary to-cyan-primary text-white px-6 py-3 rounded-lg font-semibold hover:shadow-lg hover:shadow-blue-primary/30 transition-all"
-              >
-                Get in Touch
-              </a>
-            </div>
+            <Link href="/#contact" className="btn-ghost shrink-0">
+              Want to chat about this?
+            </Link>
           </div>
         </section>
       </main>

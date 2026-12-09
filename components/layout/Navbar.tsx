@@ -1,90 +1,77 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { Menu, X, Download } from 'lucide-react'
+import { Menu, X, ArrowDownToLine } from 'lucide-react'
 import { CV_URL } from '@/lib/data'
 
-export function Navbar() {
-  const [isOpen, setIsOpen] = useState(false)
+const NAV = [
+  { label: 'About', href: '/#about' },
+  { label: 'Work', href: '/#projects' },
+  { label: 'Experience', href: '/#experience' },
+  { label: 'Publications', href: '/#publications' },
+  { label: 'Contact', href: '/#contact' },
+]
 
-  const navLinks = [
-    { label: 'About', href: '#about' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Technical', href: '#technical' },
-    { label: 'Publications', href: '#publications' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Contact', href: '#contact' },
-  ]
+export function Navbar() {
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
-    <nav className="sticky top-0 z-50 bg-neutral-bg/80 backdrop-blur-xl border-b border-neutral-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <Link href="/" className="font-bold text-lg text-neutral-text hover:text-cyan-primary transition-colors">
-            Kumari Akanksha
+    <header className="sticky top-0 z-50 px-3 pt-3">
+      <nav
+        className={`mx-auto max-w-6xl rounded-full border transition-all duration-300 ${
+          scrolled || open ? 'border-line bg-paper/85 shadow-soft backdrop-blur-xl' : 'border-transparent bg-transparent'
+        }`}
+        aria-label="Main"
+      >
+        <div className="flex h-14 items-center justify-between pl-5 pr-2">
+          <Link href="/" className="font-display text-lg font-medium text-ink">
+            Kumari Akanksha<span className="text-berry">.</span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-neutral-muted hover:text-cyan-primary font-medium text-sm transition-colors border-b-2 border-transparent hover:border-cyan-primary/50"
-              >
-                {link.label}
+          <div className="hidden md:flex items-center gap-7">
+            {NAV.map((l) => (
+              <a key={l.href} href={l.href} className="link-underline text-sm text-ink-soft hover:text-ink">
+                {l.label}
               </a>
             ))}
           </div>
 
-          {/* CV Download Button */}
-          <div className="hidden md:flex items-center gap-4">
-            <a
-              href={CV_URL}
-              download
-              className="flex items-center gap-2 border border-neutral-text text-neutral-text px-4 py-2 rounded-lg hover:bg-neutral-text hover:text-neutral-bg font-medium text-sm transition-all"
-            >
-              <Download size={16} />
-              CV
-            </a>
-          </div>
+          <a href={CV_URL} target="_blank" rel="noopener noreferrer" className="hidden md:inline-flex btn-primary !py-2 !px-4">
+            <ArrowDownToLine size={15} /> Résumé
+          </a>
 
-          {/* Mobile Menu Button */}
           <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-neutral-text hover:text-cyan-primary transition-colors"
+            onClick={() => setOpen(!open)}
+            className="md:hidden p-2.5 text-ink"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+            {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
 
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="md:hidden pb-4 space-y-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="block text-neutral-text hover:text-blue-primary py-2 font-medium"
-                onClick={() => setIsOpen(false)}
-              >
-                {link.label}
+        {open && (
+          <div className="md:hidden px-5 pb-5 space-y-1">
+            {NAV.map((l) => (
+              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block py-2 font-display text-xl text-ink">
+                {l.label}
               </a>
             ))}
-            <a
-              href={CV_URL}
-              download
-              className="flex items-center gap-2 border border-neutral-text text-neutral-text px-4 py-2 rounded-lg font-medium mt-4 w-full justify-center"
-            >
-              <Download size={16} />
-              Download CV
+            <a href={CV_URL} target="_blank" rel="noopener noreferrer" className="btn-primary mt-3 w-full justify-center">
+              <ArrowDownToLine size={15} /> Résumé
             </a>
           </div>
         )}
-      </div>
-    </nav>
+      </nav>
+    </header>
   )
 }

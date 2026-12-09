@@ -1,65 +1,63 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Fraunces, Figtree, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'] })
+const display = Fraunces({
+  subsets: ['latin'],
+  variable: '--font-display',
+  axes: ['SOFT', 'WONK', 'opsz'],
+  style: ['normal', 'italic'],
+})
+const body = Figtree({ subsets: ['latin'], variable: '--font-body' })
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', weight: ['400', '500'] })
+
+const SITE = 'https://akanksha2160.github.io/portfolio'
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://akanksha2160.github.io/portfolio'),
-  title: 'Kumari Akanksha | Computational Imaging & Deep Learning for Biomedical Research',
-  description: 'Master\'s student in Biomedical Engineering at NCKU. Research in computational microscopy, deep learning, and image-based phenotyping.',
-  keywords: ['Computational Imaging', 'Deep Learning', 'Biomedical Engineering', 'Scientific Machine Learning', 'Biological Image Analysis'],
+  metadataBase: new URL(SITE),
+  title: 'Kumari Akanksha · Deep Learning for Microscopy & Biomedical Imaging',
+  description:
+    "M.S. researcher in Biomedical Engineering at NCKU, Taiwan. I build interpretable deep-learning tools that help biologists read microscopy images: cell tracking, stem-cell quality checks and early outcome prediction.",
+  keywords: ['Kumari Akanksha', 'Biomedical image analysis', 'Deep learning', 'Microscopy', 'Cell tracking', 'NCKU', 'PhD applicant'],
   authors: [{ name: 'Kumari Akanksha' }],
+  icons: { icon: `${BASE}/photo.jpg` },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://akanksha2160.github.io/portfolio',
-    siteName: 'Kumari Akanksha Portfolio',
-    title: 'Kumari Akanksha | Computational Imaging & Deep Learning',
-    description: 'Master\'s student in Biomedical Engineering. Research in computational microscopy and deep learning for biological systems.',
+    url: SITE,
+    siteName: 'Kumari Akanksha',
+    title: 'Kumari Akanksha · Deep Learning for Microscopy',
+    description: 'Interpretable deep learning for microscopy and biomedical imaging.',
+    images: [{ url: `${SITE}/photo.jpg`, width: 1086, height: 1086, alt: 'Kumari Akanksha' }],
   },
-  twitter: {
-    card: 'summary_large_image',
-    creator: '@akanksha2160',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  twitter: { card: 'summary' },
+  robots: { index: true, follow: true },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="canonical" href="https://akanksha2160.github.io/portfolio" />
-        <script type="application/ld+json">
-          {JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Person',
-            name: 'Kumari Akanksha',
-            url: 'https://akanksha2160.github.io/portfolio',
-            email: 'kakankshatk.7@gmail.com',
-            jobTitle: 'Graduate Research Assistant',
-            affiliation: {
-              '@type': 'Organization',
-              name: 'National Cheng Kung University',
-            },
-            sameAs: [
-              'https://github.com/akanksha2160',
-              'https://linkedin.com/in/akanksha2160',
-            ],
-          })}
-        </script>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <link rel="canonical" href={SITE} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Person',
+              name: 'Kumari Akanksha',
+              url: SITE,
+              image: `${SITE}/photo.jpg`,
+              jobTitle: 'Graduate Research Assistant',
+              affiliation: { '@type': 'Organization', name: 'National Cheng Kung University' },
+              sameAs: ['https://github.com/akanksha2160', 'https://www.linkedin.com/in/kumari-akanksha2160'],
+            }),
+          }}
+        />
       </head>
-      <body className={inter.className}>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   )
 }

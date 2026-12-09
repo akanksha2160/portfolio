@@ -1,149 +1,114 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  /* subtle paper grain */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.3 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    @apply bg-berry text-paper;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-berry ring-offset-2 ring-offset-paper rounded-md;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display), Georgia, serif;
+    font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  }
+
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0s);
+  }
+  .js .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
-body {
-  @apply bg-neutral-bg text-neutral-text font-sans antialiased;
-}
+@layer components {
+  .wrap {
+    @apply max-w-6xl mx-auto px-5 sm:px-8;
+  }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
+  .section {
+    @apply py-20 md:py-28;
+  }
 
-::-webkit-scrollbar-track {
-  @apply bg-neutral-bg;
-}
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-berry;
+  }
 
-::-webkit-scrollbar-thumb {
-  @apply bg-cyan-primary rounded-full opacity-30;
-}
+  .section-title {
+    @apply font-display text-4xl md:text-5xl font-medium tracking-tight text-ink leading-[1.05];
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-cyan-glow opacity-60;
-}
+  .card {
+    @apply relative rounded-2xl border border-line bg-white/70 p-6 shadow-soft transition-all duration-300;
+  }
 
-/* Section padding */
-.section {
-  @apply py-20 md:py-32;
-}
+  .card-hover:hover {
+    @apply -translate-y-1 border-berry/30 shadow-lift;
+  }
 
-/* Smooth transitions */
-button, a {
-  @apply transition-colors duration-300;
-}
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line bg-paper px-3 py-1 text-xs font-medium text-ink-soft;
+  }
 
-/* Glow effect for images */
-.glow-border {
-  @apply ring-2 ring-blue-primary ring-opacity-30;
-}
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition-all duration-300 hover:bg-berry hover:-translate-y-0.5 hover:shadow-lift;
+  }
 
-/* Hover lift effect */
-.hover-lift {
-  @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
-}
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-ink/20 px-6 py-3 text-sm font-semibold text-ink transition-all duration-300 hover:border-ink hover:bg-white/60;
+  }
 
-/* Text gradient */
-.gradient-text {
-  @apply bg-gradient-to-r from-cyan-primary via-blue-primary to-green-primary bg-clip-text text-transparent;
-}
-
-/* Code block styling */
-code {
-  @apply font-mono text-sm bg-neutral-surface text-blue-electric px-2 py-1 rounded;
-}
-
-/* Badge styles */
-.badge {
-  @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium;
-}
-
-.badge-success {
-  @apply bg-emerald-50 text-emerald-700 border border-emerald-200;
-}
-
-.badge-warning {
-  @apply bg-amber-50 text-amber-700 border border-amber-200;
-}
-
-.badge-info {
-  @apply bg-blue-light text-blue-primary border border-blue-primary/20;
-}
-
-/* ---- Bento dashboard utilities ---- */
-.bento-grid {
-  @apply grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[minmax(0,auto)];
-}
-
-.bento-card {
-  @apply relative rounded-2xl border border-neutral-border bg-neutral-surface p-6 transition-all duration-300;
-}
-
-.bento-card:hover {
-  @apply border-cyan-primary/40 -translate-y-0.5 shadow-md;
-}
-
-/* glass tile (for over-animation areas) */
-.glass-dark {
-  @apply bg-neutral-surface/60 backdrop-blur-xl border border-neutral-border;
-}
-
-/* Link styles */
-a {
-  @apply text-cyan-primary hover:text-cyan-glow transition-colors;
-}
-
-/* Section headers */
-.section-header {
-  @apply relative pb-8 mb-2;
-}
-
-/* Glowing accent line under section headings */
-.section-header::after {
-  content: '';
-  @apply absolute bottom-0 left-0 h-0.5 w-16 rounded-full bg-cyan-primary;
-}
-
-.section-header h2 {
-  @apply text-4xl md:text-5xl font-bold text-neutral-text;
-  letter-spacing: -0.02em;
-}
-
-/* Card glow on hover */
-.card-glow {
-  @apply transition-all duration-300;
-}
-
-.card-glow:hover {
-  @apply shadow-md shadow-cyan-primary/10 border-cyan-primary -translate-y-1;
-}
-
-/* Timeline */
-.timeline-item {
-  @apply relative pl-8 pb-12;
-}
-
-.timeline-item::before {
-  @apply absolute left-0 top-0 w-3 h-3 bg-blue-primary rounded-full;
-  content: '';
-}
-
-.timeline-item::after {
-  @apply absolute left-1 top-3 bottom-0 w-0.5 bg-neutral-border;
-  content: '';
-}
-
-.timeline-item:last-child::after {
-  @apply hidden;
-}
-
-/* Animation utilities */
-.animate-fade-in {
-  @apply animate-fade-in-up;
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
 }

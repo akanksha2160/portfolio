@@ -1,18 +1,26 @@
 export const PERSONAL_INFO = {
   name: 'Kumari Akanksha',
-  title: 'Computational Imaging · Scientific Machine Learning · Deep Learning for Biological Systems',
+  firstName: 'Akanksha',
+  title: 'Deep learning for microscopy & biomedical imaging',
   location: 'Tainan, Taiwan',
-  phone: '+886 974 290 442',
   email: 'kakankshatk.7@gmail.com',
   github: 'https://github.com/akanksha2160',
-  linkedin: 'https://linkedin.com/in/akanksha2160',
+  linkedin: 'https://www.linkedin.com/in/kumari-akanksha2160',
   googleScholar: 'https://scholar.google.com/citations?hl=en&user=yNmEP2kAAAAJ',
 }
 
-export const RESEARCH_INTERESTS = [
-  { icon: '🔬', category: 'Computational Imaging', items: ['Computational microscopy', 'Biological image analysis', 'Image-based phenotyping'] },
-  { icon: '🧠', category: 'ML Methods', items: ['Deep learning', 'Metric learning', 'Weakly supervised learning', 'Interpretable AI', 'Representation learning'] },
-  { icon: '🧬', category: 'Biological Applications', items: ['Multi-object tracking', 'Instance segmentation', 'Spatiotemporal modeling', 'Quantitative biology'] },
+export const HIGHLIGHTS = [
+  { value: '3', label: 'papers & talks', note: 'incl. IEEE CBMS 2026' },
+  { value: '4.25', label: 'GPA / 4.30', note: 'M.S., NCKU' },
+  { value: '4', label: 'fellowships & scholarships', note: 'Taiwan & India' },
+  { value: '6k+', label: 'microscopy images analysed', note: 'across 3 research projects' },
+]
+
+export const CURRENTLY = [
+  { label: 'Researching', text: 'cancer spheroid invasion tracking with SAM 2.1 & SegFormer' },
+  { label: 'Building', text: 'a camera-guided lab automation system (physical AI)' },
+  { label: 'Leading', text: 'the Indian Students Association at NCKU (100+ members)' },
+  { label: 'Teaching', text: 'Dynamics as a TA, Dept. of Biomedical Engineering' },
 ]
 
 export const EDUCATION = [
@@ -20,247 +28,258 @@ export const EDUCATION = [
     school: 'National Cheng Kung University (NCKU)',
     location: 'Tainan, Taiwan',
     degree: 'M.S. in Biomedical Engineering',
-    gpa: '4.24/4.30',
+    gpa: '4.25 / 4.30',
     startDate: 'Feb 2025',
-    endDate: 'Expected Feb 2027',
+    endDate: 'Jan 2027 (expected)',
   },
   {
     school: 'Delhi Skill and Entrepreneurship University (DSEU)',
     location: 'Delhi, India',
-    degree: 'B.S. in Data Analytics',
-    gpa: '8.89/10.0',
-    startDate: 'Aug 2021',
-    endDate: 'May 2024',
+    degree: 'B.Sc. in Data Analytics',
+    gpa: '8.89 / 10.00',
+    startDate: '2021',
+    endDate: '2024',
   },
 ]
 
 export const EXPERIENCE = [
   {
     title: 'Graduate Research Assistant',
-    organization: 'Tu Lab, National Cheng Kung University',
+    organization: 'Integrated MechanoBioSystems Lab, NCKU',
     location: 'Tainan, Taiwan',
     advisor: 'Prof. Ting-Yuan Tu',
     startDate: 'Feb 2025',
     endDate: 'Present',
     bullets: [
       {
-        title: 'Live-cell tracking & identity re-identification',
-        description: 'Developing a contrastive-embedding Siamese network for long-term cell identity preservation in dense time-lapse confocal microscopy sequences of 3D cancer spheroids embedded in Type-I collagen matrices; dataset spans 12 spheroid clusters, ∼1,118 frames with 15-level z-stacks per time point. Hybrid architecture combining Siamese Networks, ConvLSTM, and Attention U-Net achieves Dice score: 84.62%, outperforming U-Net and SAM baselines in low-contrast conditions. Quantitative invasion analysis reveals radial leader–follower dynamics and morphological dissociation from classical EMT assumptions. Manuscript in preparation.',
-        metrics: ['Dice: 84.62%', 'Outperforms U-Net & SAM'],
+        title: 'Early prediction of cardiac spheroid differentiation quality',
+        description:
+          'Built an early outcome-prediction framework from 2,831 longitudinal bright-field images across three stem-cell lines. Benchmarked five CNN and transformer models on spheroid-disjoint splits; Swin-Tiny reached 83.5% accuracy and 0.9077 AUC. Used Grad-CAM to catch background shortcut learning and redesigned preprocessing around the spheroid.',
+        metrics: ['83.5% accuracy', 'AUC 0.9077', 'Swin-Tiny'],
       },
       {
-        title: 'Interpretable image-based phenotyping',
-        description: 'ResNet-18 + Grad-CAM pipeline for non-destructive quality assessment of 3D cardiac spheroids from bright-field microscopy (86.5% accuracy); saliency maps highlight boundary and internal morphological patterns consistent with expert annotation, providing mechanistic interpretability beyond classification. Manuscript under review, Biofabrication (submitted 2025).',
-        metrics: ['86.5% accuracy', 'Mechanistic interpretability'],
+        title: '3D cancer spheroid invasion: segmentation & tracking (ongoing)',
+        description:
+          'Segmentation and identity-tracking framework built on SAM 2.1, SegFormer-B3 and CellposeSAM. Fine-tuned SAM 2 lifted held-out Dice from 0.728 to 0.825; lineage rules recovered 82 of 106 protrusion-to-cell transitions. Leave-one-cluster-out evaluation with automated leakage controls.',
+        metrics: ['Dice 0.728 → 0.825', 'HOTA 0.424', '77.4% transitions recovered'],
       },
       {
-        title: 'Weakly supervised differentiation QC',
-        description: 'Deep learning framework for automated NK-cell maturation assessment from Day-10 bright-field EB images; domain-specific preprocessing (Otsu-based ROI, circular soft masking), imbalance-aware training (class-weighted loss, Mixup, label smoothing), and stratified group 5-fold cross-validation. ResNet-18 achieves 96.25% accuracy (AUC: 0.99), with t-SNE confirming discriminative morphological representations. First-author paper, IEEE CBMS 2026 (accepted).',
-        metrics: ['96.25% accuracy', 'AUC: 0.99', '1st author @ IEEE CBMS 2026'],
+        title: 'Automated quality assessment of NK-cell differentiation',
+        description:
+          '2,001 microscopy images across 17 biological batches. Benchmarked six classical-ML and deep models with batch-grouped cross-validation; ResNet18 achieved 96.25% ± 1.73% accuracy and 0.9895 AUC. First-author paper at IEEE CBMS 2026.',
+        metrics: ['96.25% accuracy', 'AUC 0.9895', 'IEEE CBMS 2026'],
+      },
+      {
+        title: 'Laboratory automation & physical AI (ongoing)',
+        description:
+          'Camera-guided microsample handling with computer vision and closed-loop feedback for automated monitoring, anomaly detection and error recovery.',
+        metrics: [],
       },
     ],
   },
   {
-    title: 'Visiting Research Intern — TEEP Fellowship',
-    organization: 'Tu Lab, National Cheng Kung University',
+    title: 'TEEP Research Intern',
+    organization: 'Integrated MechanoBioSystems Lab, NCKU',
     location: 'Tainan, Taiwan',
     advisor: 'Prof. Ting-Yuan Tu',
     startDate: 'May 2024',
     endDate: 'Oct 2024',
     bullets: [
       {
-        title: 'Longitudinal spatiotemporal organoid modeling',
-        description: 'Designed a temporally-aware longitudinal imaging pipeline to predict downstream functional differentiation outcomes from early time-point images; introduced temporal augmentation strategies and multi-timepoint feature integration for early-stage phenotype forecasting. Methodological foundation of the IEEE CBMS 2026 framework.',
-        metrics: [],
+        title: 'Early cardiac organoid beating prediction',
+        description:
+          'Predicted cardiac organoid beating from longitudinal microscopy with sequential deep-learning models, handling class imbalance through temporal augmentation and transfer learning. Presented as an oral talk at the TSBME & TSB Joint Conference 2024.',
+        metrics: ['Oral presentation'],
       },
+    ],
+  },
+  {
+    title: 'IIPP Research Intern (IIPP Fellow)',
+    organization: 'Advanced Semiconductor Technologies & Devices Lab, NYCU',
+    location: 'Hsinchu, Taiwan',
+    advisor: 'Prof. Ray-Hua Horng',
+    startDate: 'Jan 2024',
+    endDate: 'Mar 2024',
+    bullets: [
       {
-        title: 'Oral presentation',
-        description: '"Early Prediction of iPSC Differentiation Quality via Deep Learning." TSBME & TSB Joint Conference, 2024 (invited).',
-        metrics: ['Invited talk'],
+        title: 'Feature selection & regression for semiconductor metrics',
+        description:
+          'Automated preprocessing, EDA and recursive feature selection to find the fabrication parameters that matter, then tuned regression models to predict FWHM.',
+        metrics: ['R² = 0.80', 'MAE 0.2416'],
       },
     ],
   },
 ]
 
-export const TECHNICAL_EXPERIENCE = [
-  {
-    title: 'Research infrastructure & reproducible ML',
-    organization: 'Tu Lab, National Cheng Kung University',
-    period: 'Feb 2025 – Present',
-    description: 'Modular PyTorch pipelines with deterministic seeding, configuration management and experiment tracking, shared as reusable research infrastructure across Tu Lab projects.',
-    tags: ['PyTorch', 'Reproducibility', 'Experiment tracking'],
-  },
-  {
-    title: 'Surrogate ML modeling for scientific instruments',
-    organization: 'National Yang Ming Chiao Tung University · IIPP Fellowship',
-    period: 'Jan 2024 – Mar 2024',
-    description: 'Feature-engineered regression pipeline for semiconductor growth-parameter prediction (FWHM; R² = 0.80) with cross-validated model selection, applying scientific ML to a physical measurement system under Prof. Ray-Hua Horng. Selected from ~600 nationwide applicants.',
-    tags: ['Regression', 'Feature engineering', 'Cross-validation', 'R² = 0.80'],
-  },
-]
-
 export const PUBLICATIONS = [
   {
-    authors: 'K. Akanksha, Y.-F. Su, H.-W. Zhang, Y.-T. Liu, L. K. D. Bharali, C.-J. Yen, T.-Y. Tu',
+    authors: 'Kumari Akanksha, Y.-F. Su, H.-W. Zhang, Y.-T. Liu, L. K. D. Bharali, C.-J. Yen, T.-Y. Tu',
     title: 'Deep Learning for Automated Quality Assessment of NK Cell Differentiation in iPSC Cultures',
-    conference: 'IEEE CBMS 2026',
-    status: 'accepted',
-    type: 'conference',
+    venue: 'IEEE International Symposium on Computer-Based Medical Systems (CBMS), CORE-B',
+    status: 'Accepted',
+    detail: 'Short paper with proceedings · oral presentation',
     role: 'First author',
     year: 2026,
   },
   {
-    authors: 'K. Akanksha et al.',
-    title: 'Early Prediction of Differentiation Quality in Cardiac Spheroids Using Interpretable Deep Learning',
-    conference: 'Biofabrication',
-    status: 'under review',
-    type: 'journal',
+    authors: 'C.-Y. Huang, Y.-H. Fang, Kumari Akanksha, Y.-W. Liu, T.-Y. Tu',
+    title: 'Early Prediction of hiPSC-Derived Cardiac Spheroid Differentiation Quality Using an Interpretable Deep Learning Framework',
+    venue: 'Biofabrication',
+    status: 'Under review',
+    detail: 'Journal manuscript',
+    role: 'Co-author',
+    year: 2026,
+  },
+  {
+    authors: 'Kumari Akanksha, R. H. Barde, et al.',
+    title: 'Predictive Modeling of Beating Behavior in Day 9 and Day 11 Heart Organoids: A Deep Learning Approach to Morphological Determinants',
+    venue: 'TSBME & TSB Joint Conference',
+    status: 'Presented',
+    detail: 'Extended abstract · oral presentation',
     role: 'First author',
-    submittedDate: '2025',
-    year: 2025,
-  },
-  {
-    authors: 'K. Akanksha',
-    title: 'Early Prediction of iPSC Differentiation Quality via Deep Learning',
-    conference: 'TSBME & TSB Joint Conference',
-    status: 'accepted',
-    type: 'oral',
-    role: 'Presenter',
     year: 2024,
-    note: 'Invited talk',
   },
 ]
 
-export const PROJECTS = [
-  {
-    slug: 'siamese-live-cell-tracking',
-    title: 'Siamese Re-ID for Live-Cell Tracking in 3D Cancer Invasion',
-    shortDescription: 'Solving long-term cell identity tracking in dense 3D microscopy using contrastive learning— 84.62% Dice in challenging low-contrast conditions',
-    technologies: ['PyTorch', 'Siamese Networks', 'ConvLSTM', 'Attention U-Net', 'Contrastive Learning'],
-    keyMetrics: {
-      'Dice Score': '84.62%',
-      'Dataset': '12 spheroids, ~1,118 frames',
-      'Finding': 'Radial leader–follower dynamics',
-    },
-    overview: 'Live-cell tracking in 3D is hard: cells deform, overlap, and appear/disappear in z-stacks. I built a hybrid Siamese network combining contrastive learning (metric space), ConvLSTM (temporal reasoning), and Attention U-Net (segmentation) to preserve cell identity across dense time-lapse sequences. The result: reliable tracking in low-contrast confocal microscopy where traditional segmentation fails.',
-    methodology: 'Contrastive metric learning with Siamese architecture embeds cells into a discriminative space. ConvLSTM captures temporal dynamics across frames. Attention U-Net provides spatially-aware segmentation. Evaluated against U-Net and SAM baselines.',
-    dataset: '3D cancer spheroids embedded in Type-I collagen (invasion assay). 12 spheroid clusters, ~1,118 frames, 15-level z-stacks per timepoint.',
-    results: 'Achieved 84.62% Dice, outperforming U-Net and SAM baselines in low-contrast conditions. Quantitative invasion analysis revealed radial leader–follower dynamics and morphological dissociation from classical EMT assumptions.',
-    status: 'In Progress - Manuscript in Preparation',
-  },
-  {
-    slug: 'organoid-maturation-prediction',
-    title: 'Longitudinal Temporal Model for Organoid Maturation Prediction',
-    shortDescription: 'Predict iPSC differentiation success from early morphology—96.25% accuracy by learning temporal patterns from day 10 onwards',
-    technologies: ['Temporal Augmentation', 'Multi-timepoint Features', 'ResNet-18', 'Longitudinal Modeling'],
-    keyMetrics: {
-      'Accuracy': '96.25%',
-      'AUC': '0.99',
-      'Input': 'Day-10 bright-field images',
-    },
-    overview: 'In regenerative medicine, waiting weeks to assess organoid quality is costly. I designed a temporally-aware pipeline that predicts functional maturation from bright-field morphology alone—enabling early QC screening and massive cost savings.',
-    methodology: 'Domain-specific preprocessing (Otsu-based ROI, circular soft masking) feeds a ResNet-18, trained with class-weighted loss, Mixup and label smoothing under stratified group 5-fold cross-validation. Temporal augmentation and multi-timepoint feature integration build on the longitudinal pipeline from the TEEP internship.',
-    dataset: 'Bright-field embryoid body (EB) images from iPSC-derived NK-cell differentiation cultures. Day-10 images are used to predict later functional maturation.',
-    results: 'ResNet-18 achieves 96.25% accuracy and AUC 0.99. t-SNE visualization confirms the model learns interpretable morphological clusters. First-author paper accepted at IEEE CBMS 2026.',
-    status: 'Accepted - IEEE CBMS 2026',
-  },
-  {
-    slug: 'cardiac-spheroid-quality-assessment',
-    title: 'Interpretable Cardiac Spheroid Quality Assessment',
-    shortDescription: 'Non-destructive QC with Grad-CAM saliency maps—86.5% accuracy with expert-validated interpretability, not just black-box predictions',
-    technologies: ['ResNet-18', 'Grad-CAM', 'Saliency Maps', 'Bright-field Microscopy'],
-    keyMetrics: {
-      'Accuracy': '86.5%',
-      'Interpretability': 'Grad-CAM saliency maps',
-      'Status': 'Under Review at Biofabrication',
-    },
-    overview: 'Quality control for cardiac spheroids is traditionally destructive (staining + analysis kills samples). I built an interpretable vision system that assesses quality from live images and explains its reasoning—biologists can trust it because they see why the model decided good vs. bad.',
-    methodology: 'ResNet-18 extracts morphological features from bright-field images. Grad-CAM generates saliency maps showing which image regions drove the quality decision; the maps highlight boundary and internal morphological patterns consistent with expert annotation.',
-    dataset: 'Bright-field images of 3D cardiac spheroids with expert quality annotations.',
-    results: '86.5% accuracy, with saliency maps consistent with expert annotation, giving mechanistic interpretability beyond classification and enabling non-destructive phenotyping.',
-    status: 'Under Review - Biofabrication (submitted 2025)',
-  },
-]
-
-export const SKILLS = {
-  'Programming & Tools': {
-    items: ['Python (primary)', 'SQL', 'Shell Scripting', 'Linux Workflows', 'Git/GitHub', 'Docker'],
-    icon: '💻',
-  },
-  'Deep Learning & Scientific ML': {
-    items: ['PyTorch', 'TensorFlow', 'Keras', 'scikit-learn', 'CNNs (ResNet, DenseNet, MobileNet)', 'Siamese/Metric Learning', 'ConvLSTM', 'Attention U-Net', 'Vision Transformers', 'Transfer Learning', 'Weakly Supervised Training'],
-    icon: '🧠',
-  },
-  'Computational Imaging & Biological CV': {
-    items: ['Time-lapse Microscopy Analysis', 'Z-stack Reconstruction', 'CLAHE Contrast Enhancement', 'ROI Detection (Otsu)', 'Multi-object Tracking', 'Instance Segmentation', 'Image-based Phenotyping', 'Grad-CAM Interpretability', 't-SNE Visualization'],
-    icon: '🔬',
-  },
-  'Experimental & Statistical Rigor': {
-    items: ['Stratified Cross-validation', 'Class-imbalance Handling', 'Mixup Augmentation', 'Label Smoothing', 'Deterministic Seeding', 'Experiment Tracking'],
-    icon: '📊',
-  },
-  'Data & Visualization': {
-    items: ['Pandas', 'NumPy', 'Matplotlib', 'Plotly', 'Statistical Inference', 'Tableau', 'Power BI'],
-    icon: '📈',
-  },
+export type Project = {
+  slug: string
+  title: string
+  plain: string
+  shortDescription: string
+  technologies: string[]
+  keyMetrics: Record<string, string>
+  overview: string
+  methodology: string
+  dataset: string
+  results: string
+  status: string
 }
+
+export const PROJECTS: Project[] = [
+  {
+    slug: 'cancer-spheroid-invasion-tracking',
+    title: 'Tracking Cancer Cells as They Invade in 3D',
+    plain: 'Following individual cancer cells frame by frame as they break away from a tumour-like cluster.',
+    shortDescription:
+      'Segmentation and identity tracking for 3D cancer spheroid invasion with SAM 2.1, SegFormer-B3 and CellposeSAM.',
+    technologies: ['PyTorch', 'SAM 2.1', 'SegFormer-B3', 'CellposeSAM', 'Multi-object tracking'],
+    keyMetrics: {
+      'Held-out Dice (fine-tuned SAM 2)': '0.825',
+      'Protrusion → cell transitions': '82 / 106',
+      'Tracking (HOTA / IDF1)': '0.424 / 0.492',
+    },
+    overview:
+      'Cancer cells leave a 3D spheroid by first pushing out protrusions, then detaching as single cells. To measure this, every cell and protrusion has to be segmented and followed across time, even as they deform, overlap and change shape. I am building a segmentation and temporal identity-tracking framework that does this on confocal and DIC microscopy.',
+    methodology:
+      'Segmentation combines SAM 2.1, SegFormer-B3 and CellposeSAM; SAM 2 was fine-tuned for confocal microscopy. I wrote biologically informed annotation criteria and lineage-association rules across four object classes. Evaluation uses leave-one-cluster-out splits, automated data-leakage controls and frozen model selection so the benchmark holds up on unseen biological samples.',
+    dataset:
+      'Over 900 annotated confocal frames and 1,118 curated DIC frames across 10 spheroid clusters, supporting analysis of trajectories, migration speed, protrusion length and invasion area.',
+    results:
+      'Fine-tuning raised held-out Dice from 0.728 (zero-shot SAM 2) to 0.825. An earlier tracking configuration reached HOTA 0.424, AssA 0.503 and IDF1 0.492 across six held-out clusters, and the updated lineage evaluation recovered 82 of 106 annotated protrusion-to-cell transitions (77.4%).',
+    status: 'Ongoing',
+  },
+  {
+    slug: 'nk-cell-differentiation-quality',
+    title: 'Checking Stem-Cell Cultures Without Destroying Them',
+    plain: 'Telling whether NK-cell differentiation is going well from a plain microscope photo, no staining needed.',
+    shortDescription:
+      'Automated, interpretable quality assessment of NK-cell differentiation in iPSC cultures from Day-10 images.',
+    technologies: ['PyTorch', 'ResNet18', 'Grad-CAM', 'Grouped cross-validation', 'scikit-learn'],
+    keyMetrics: {
+      Accuracy: '96.25% ± 1.73%',
+      AUC: '0.9895',
+      Venue: 'IEEE CBMS 2026',
+    },
+    overview:
+      'Checking whether stem cells are differentiating properly usually means destructive assays. I built a framework that assesses NK-cell differentiation quality from Day-10 microscopy images, so cultures can be screened without being sacrificed.',
+    methodology:
+      'Spheroid-centred preprocessing and imbalance-aware augmentation feed six benchmarked models, from classical ML to deep CNNs, evaluated with biological-batch-grouped cross-validation. Grad-CAM and feature visualisation check that predictions rely on real morphology rather than acquisition artefacts.',
+    dataset: '2,001 microscopy images from 17 independent biological batches.',
+    results:
+      'ResNet18 achieved 96.25% ± 1.73% accuracy and 0.9895 ± 0.0089 AUC. Published as a first-author short paper with an oral presentation at IEEE CBMS 2026.',
+    status: 'Published · IEEE CBMS 2026',
+  },
+  {
+    slug: 'cardiac-spheroid-early-prediction',
+    title: 'Predicting Heart-Cell Quality Before They Beat',
+    plain: 'Spotting which lab-grown heart spheroids will turn out well, days before they start beating.',
+    shortDescription:
+      'Early prediction of hiPSC-derived cardiac spheroid differentiation quality with CNNs and vision transformers.',
+    technologies: ['Swin Transformer', 'CNNs', 'Grad-CAM', 'Longitudinal imaging', 'Flow cytometry'],
+    keyMetrics: {
+      Accuracy: '83.5%',
+      AUC: '0.9077',
+      Images: '2,831 across 3 cell lines',
+    },
+    overview:
+      'Cardiac spheroids grown from stem cells only show whether they differentiated well once they start beating. This framework predicts quality from early bright-field images (Days 3–7), giving a non-destructive early read-out.',
+    methodology:
+      'Five CNN and transformer architectures benchmarked on temporal sequences with spheroid-disjoint splits. Grad-CAM revealed background shortcut learning, which led to a spheroid-centred preprocessing redesign that generalised better to unseen samples. Labels were checked against three cardiac flow-cytometry markers (cTnT, MLC2a, MLC2v).',
+    dataset: '2,831 longitudinal bright-field images from three stem-cell lines; balanced held-out test set of 200 images.',
+    results:
+      'Swin-Tiny reached 83.5% accuracy and 0.9077 AUC on the held-out set. Manuscript under review at Biofabrication.',
+    status: 'Under review · Biofabrication',
+  },
+  {
+    slug: 'smart-badminton-racket',
+    title: 'A Badminton Racket That Knows Your Stroke',
+    plain: 'A sensor on the racket recognises which shot you just played and shows it live on your phone.',
+    shortDescription:
+      'IMU time-series modelling and real-time on-device inference for five badminton stroke types.',
+    technologies: ['TensorFlow Lite', '2D CNN', 'IMU @ 200 Hz', 'BLE', 'Flutter'],
+    keyMetrics: {
+      'Accuracy (203 held-out strokes)': '100%',
+      'Stroke types': '5',
+      Streaming: '200 Hz over BLE',
+    },
+    overview:
+      'An end-to-end system that classifies badminton strokes from a six-axis IMU on the racket and streams results to a phone in real time. A side project that combines my love of badminton with time-series ML.',
+    methodology:
+      'A 2D CNN trained on multichannel temporal signals with a leave-session-out protocol, converted to TensorFlow Lite for on-device inference, with BLE telemetry to a custom Flutter app.',
+    dataset: 'Six-axis IMU signals sampled at 200 Hz, covering five stroke types.',
+    results: '100% accuracy on an internal held-out test set of 203 strokes, with live 200 Hz streaming and mobile visualisation.',
+    status: 'Side project',
+  },
+]
+
+export const SKILLS = [
+  {
+    category: 'Languages & frameworks',
+    items: ['Python', 'PyTorch', 'TensorFlow', 'Keras', 'scikit-learn', 'NumPy', 'Pandas', 'OpenCV'],
+  },
+  {
+    category: 'Machine learning',
+    items: ['CNNs', 'Vision Transformers', 'Transfer learning', 'Representation learning', 'Classification & regression', 'Feature selection', 'Hyperparameter optimisation'],
+  },
+  {
+    category: 'Biomedical & signal data',
+    items: ['Biomedical image analysis', 'Image segmentation', 'Multi-cell tracking', 'Longitudinal modelling', 'Time-series analysis', 'IMU signal processing'],
+  },
+  {
+    category: 'Trustworthy evaluation',
+    items: ['Grad-CAM', 'Group-aware CV', 'Leave-one-cluster-out', 'Leakage prevention', 'Independent holdout', 'ROC-AUC', 'Dice'],
+  },
+  {
+    category: 'Tools',
+    items: ['Git', 'Docker', 'Jupyter', 'Matplotlib', 'SQL', 'TensorFlow Lite', 'BLE'],
+  },
+]
 
 export const AWARDS = [
-  {
-    title: 'TEEP Research Fellowship',
-    organization: 'Ministry of Education, Taiwan',
-    year: '2024',
-    description: 'Competitive fellowship for deep-learning research at NCKU prior to graduate enrollment',
-  },
-  {
-    title: 'IIPP International Research Fellowship',
-    organization: 'National Yang Ming Chiao Tung University',
-    year: '2024',
-    description: 'Selected from ~600 applicants nationwide; NTD 30,000/month',
-  },
-  {
-    title: 'Merit-cum-Means Scholarship',
-    organization: 'Delhi Government',
-    description: 'Awarded for academic excellence during undergraduate studies',
-  },
-  {
-    title: 'Invited Oral Talk',
-    organization: 'TSBME & TSB Joint Conference',
-    year: '2024',
-    description: 'Early Prediction of iPSC Differentiation Quality via Interpretable Deep Learning',
-  },
+  { title: 'Distinguished Scholarship', organization: 'NCKU', year: '2025 – 2026', description: 'For academic excellence and research achievement' },
+  { title: 'TEEP Research Fellowship', organization: 'Ministry of Education, Taiwan', year: '2024', description: 'NTD 90,000' },
+  { title: 'IIPP International Research Fellowship', organization: 'NYCU', year: '2024', description: 'NTD 90,000 · selected from 300 applicants' },
+  { title: 'Merit-cum-Means Scholarship', organization: 'Government of Delhi (DSEU)', year: '2021 – 2024', description: 'Undergraduate merit scholarship' },
 ]
 
-export const SERVICE = [
-  {
-    role: 'President',
-    organization: 'Indian National Students Association (INSA), NCKU',
-    startDate: 'Jul 2025',
-    endDate: 'Present',
-    description: 'Lead 100+ member community; coordinate academic and intercultural programming with the NCKU International Affairs Office',
-  },
-  {
-    role: 'Mentor',
-    organization: 'Desh ke Mentor, Delhi Government',
-    startDate: 'Oct 2022',
-    endDate: 'Apr 2023',
-    description: 'Mentored high-school students on academics and career planning',
-  },
+export const LEADERSHIP = [
+  { role: 'President', organization: 'Indian Students Association (INSA), NCKU', period: 'Jul 2025 – Aug 2026', description: 'Led a 100+ member student body and co-organised campus-wide events with the Office of International Affairs.' },
+  { role: 'Teaching Assistant, Dynamics', organization: 'Dept. of Biomedical Engineering, NCKU', period: 'Mar 2026 – Jun 2026', description: 'Graded homework and problem sets for an undergraduate engineering course.' },
 ]
 
-export const LANGUAGES = {
-  fluent: ['English'],
-  native: ['Hindi'],
-  basic: ['Mandarin Chinese', 'Sanskrit'],
-}
+export const LANGUAGES = ['English (fluent)', 'Hindi (native)', 'Mandarin Chinese (basic)']
 
-export const INTERESTS = [
-  'Badminton',
-  'Reading',
-  'Travel & Hiking',
-  'Photography',
-  'Music',
-]
+export const INTERESTS = ['Badminton', 'Hiking', 'Photography', 'Music', 'Reading']
 
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || ''
 export const CV_URL = `${BASE_PATH}/cv.pdf`
