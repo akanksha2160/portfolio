@@ -12,7 +12,7 @@ export const PERSONAL_INFO = {
 export const HIGHLIGHTS = [
   { value: '3', label: 'papers & talks', note: 'incl. IEEE CBMS 2026' },
   { value: '4.25', label: 'GPA / 4.30', note: 'M.S., NCKU' },
-  { value: '4', label: 'fellowships & scholarships', note: 'Taiwan & India' },
+  { value: '3', label: 'fellowships & scholarships', note: 'NCKU, Taiwan MOE & NYCU' },
   { value: '6k+', label: 'microscopy images analysed', note: 'across 3 research projects' },
 ]
 
@@ -116,8 +116,9 @@ export const PUBLICATIONS = [
     authors: 'Kumari Akanksha, Y.-F. Su, H.-W. Zhang, Y.-T. Liu, L. K. D. Bharali, C.-J. Yen, T.-Y. Tu',
     title: 'Deep Learning for Automated Quality Assessment of NK Cell Differentiation in iPSC Cultures',
     venue: 'IEEE International Symposium on Computer-Based Medical Systems (CBMS), CORE-B',
-    status: 'Accepted',
+    status: 'Published',
     detail: 'Short paper with proceedings · oral presentation',
+    link: 'https://www.computer.org/csdl/proceedings/cbms/2026/2krxIOHxiV2',
     role: 'First author',
     year: 2026,
   },
@@ -266,14 +267,13 @@ export const SKILLS = [
 ]
 
 export const AWARDS = [
-  { title: 'Distinguished Scholarship', organization: 'NCKU', year: '2025 – 2026', description: 'For academic excellence and research achievement' },
+  { title: 'Distinguished Scholarship', organization: 'NCKU', year: '2025 – 2027', description: 'For academic excellence and research achievement' },
   { title: 'TEEP Research Fellowship', organization: 'Ministry of Education, Taiwan', year: '2024', description: 'NTD 90,000' },
   { title: 'IIPP International Research Fellowship', organization: 'NYCU', year: '2024', description: 'NTD 90,000 · selected from 300 applicants' },
-  { title: 'Merit-cum-Means Scholarship', organization: 'Government of Delhi (DSEU)', year: '2021 – 2024', description: 'Undergraduate merit scholarship' },
 ]
 
 export const LEADERSHIP = [
-  { role: 'President', organization: 'Indian Students Association (INSA), NCKU', period: 'Jul 2025 – Aug 2026', description: 'Led a 100+ member student body and co-organised campus-wide events with the Office of International Affairs.' },
+  { role: 'President', organization: 'Indian Students Association (INSA), NCKU', period: 'Sep 2025 – Aug 2026', description: 'Led a 100+ member student body and co-organised campus-wide events with the Office of International Affairs.' },
   { role: 'Teaching Assistant, Dynamics', organization: 'Dept. of Biomedical Engineering, NCKU', period: 'Mar 2026 – Jun 2026', description: 'Graded homework and problem sets for an undergraduate engineering course.' },
 ]
 

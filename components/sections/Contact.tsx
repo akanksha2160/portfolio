@@ -9,7 +9,7 @@ const LINKS = [
   { label: 'LinkedIn', href: PERSONAL_INFO.linkedin, Icon: Linkedin },
   { label: 'GitHub', href: PERSONAL_INFO.github, Icon: Github },
   { label: 'Google Scholar', href: PERSONAL_INFO.googleScholar, Icon: GraduationCap },
-  { label: 'Résumé (PDF)', href: CV_URL, Icon: FileText },
+  { label: 'Resume', href: CV_URL, Icon: FileText },
 ]
 
 export function Contact() {

@@ -1,7 +1,9 @@
+import { ArrowUpRight } from 'lucide-react'
 import { PERSONAL_INFO, PUBLICATIONS } from '@/lib/data'
 import { Reveal, SectionHeading } from '@/components/layout/Reveal'
 
 const STATUS: Record<string, string> = {
+  Published: 'bg-sage-soft text-sage',
   Accepted: 'bg-sage-soft text-sage',
   Presented: 'bg-sage-soft text-sage',
   'Under review': 'bg-[#FBF0D9] text-[#8A5A12]',
@@ -44,6 +46,16 @@ export function Publications() {
                   <p className="mt-1 text-sm italic text-ink-faint">
                     {p.venue} · {p.detail}
                   </p>
+                  {'link' in p && p.link && (
+                    <a
+                      href={p.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-underline mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-berry"
+                    >
+                      View in IEEE proceedings <ArrowUpRight size={15} />
+                    </a>
+                  )}
                 </div>
               </Reveal>
             </li>

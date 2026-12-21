@@ -46,7 +46,7 @@ export function Navbar() {
           </div>
 
           <a href={CV_URL} target="_blank" rel="noopener noreferrer" className="hidden md:inline-flex btn-primary !py-2 !px-4">
-            <ArrowDownToLine size={15} /> Résumé
+            <ArrowDownToLine size={15} /> Resume
           </a>
 
           <button
@@ -67,7 +67,7 @@ export function Navbar() {
               </a>
             ))}
             <a href={CV_URL} target="_blank" rel="noopener noreferrer" className="btn-primary mt-3 w-full justify-center">
-              <ArrowDownToLine size={15} /> Résumé
+              <ArrowDownToLine size={15} /> Resume
             </a>
           </div>
         )}

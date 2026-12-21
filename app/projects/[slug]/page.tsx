@@ -66,14 +66,14 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             <figure className="mt-10 overflow-hidden rounded-2xl border border-line bg-[#07111f] shadow-soft">
               <img
                 src={`${BASE_PATH}/images/live-cell-segmentation-tracking.png`}
-                alt="Illustrative visualization of microscopy, cell segmentation contours, and cell identity tracks"
+                alt="Illustrative visualisation of microscopy, cell segmentation contours, and cell identity tracks"
                 className="block h-auto w-full"
                 width={1920}
                 height={1024}
                 loading="lazy"
               />
               <figcaption className="px-4 py-3 text-xs text-slate-300">
-                Illustrative visualization made for this portfolio. It is not experimental data or model output.
+                Illustrative visualisation made for this portfolio. It is not experimental data or model output.
               </figcaption>
             </figure>
           )}
