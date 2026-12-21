@@ -3,14 +3,14 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Menu, X, ArrowDownToLine } from 'lucide-react'
-import { CV_URL } from '@/lib/data'
+import { BASE_PATH, CV_URL } from '@/lib/data'
 
 const NAV = [
-  { label: 'About', href: '/#about' },
-  { label: 'Work', href: '/#projects' },
-  { label: 'Experience', href: '/#experience' },
-  { label: 'Publications', href: '/#publications' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'About', href: `${BASE_PATH}/#about` },
+  { label: 'Work', href: `${BASE_PATH}/#projects` },
+  { label: 'Experience', href: `${BASE_PATH}/#experience` },
+  { label: 'Publications', href: `${BASE_PATH}/#publications` },
+  { label: 'Contact', href: `${BASE_PATH}/#contact` },
 ]
 
 export function Navbar() {
