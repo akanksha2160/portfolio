@@ -16,10 +16,10 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: 'Kumari Akanksha · Deep Learning for Microscopy & Biomedical Imaging',
+  title: 'Kumari Akanksha · Machine Learning & Deep Learning',
   description:
-    "M.S. researcher in Biomedical Engineering at NCKU, Taiwan. I build interpretable deep-learning tools that help biologists read microscopy images: cell tracking, stem-cell quality checks and early outcome prediction.",
-  keywords: ['Kumari Akanksha', 'Biomedical image analysis', 'Deep learning', 'Microscopy', 'Cell tracking', 'NCKU', 'PhD applicant'],
+    "M.S. student in Biomedical Engineering at NCKU, Taiwan, with a data analytics background. I work on machine learning and deep learning for images and sensor data: segmentation, tracking, classification and on-device inference.",
+  keywords: ['Kumari Akanksha', 'Machine learning', 'Deep learning', 'Computer vision', 'PyTorch', 'Biomedical image analysis', 'Cell tracking', 'NCKU'],
   authors: [{ name: 'Kumari Akanksha' }],
   icons: { icon: `${BASE}/photo.jpg` },
   openGraph: {
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: SITE,
     siteName: 'Kumari Akanksha',
-    title: 'Kumari Akanksha · Deep Learning for Microscopy',
-    description: 'Interpretable deep learning for microscopy and biomedical imaging.',
+    title: 'Kumari Akanksha · Machine Learning & Deep Learning',
+    description: 'Machine learning and deep learning projects in computer vision, biomedical imaging and time-series data.',
     images: [{ url: `${SITE}/photo.jpg`, width: 1086, height: 1086, alt: 'Kumari Akanksha' }],
   },
   twitter: { card: 'summary' },

@@ -11,17 +11,19 @@ export function About() {
           <Reveal className="space-y-5 text-lg leading-relaxed text-ink-soft">
             <p>
               I started out in data analytics in Delhi, curious about what patterns hide in numbers. A research fellowship in
-              Taiwan pointed that curiosity at <span className="text-ink">living cells</span>, and I haven&apos;t looked back.
+              Taiwan had me predicting semiconductor measurements from fabrication data, and a second internship introduced me to{' '}
+              <span className="text-ink">deep learning on microscope images</span>. I later joined the same lab for my Master&apos;s.
             </p>
             <p>
-              Today I build deep-learning models that watch cells under the microscope: tracking cancer cells as they invade,
-              checking whether stem-cell cultures are developing well, and predicting outcomes days before they show up. I care
-              about the unglamorous parts too: honest evaluation, no data leakage, and models that{' '}
-              <span className="text-ink">explain what they&apos;re looking at</span>, so biologists can trust them.
+              My current projects cover tracking cancer cells as they invade, checking whether stem-cell cultures are developing
+              well, and predicting how they will turn out from early images. A lot of the work is in the data: labelling frames,
+              splitting batches so nothing leaks into the test set, and using Grad-CAM to{' '}
+              <span className="text-ink">check what a model is actually looking at</span>. In one project that check showed the
+              model was relying on the background, so I redid the preprocessing.
             </p>
             <p>
-              Next, I want to keep doing this in a <span className="text-ink">PhD at the intersection of AI and biomedical imaging</span>.
-              If that sounds like your lab, I&apos;d love to talk.
+              I also like getting models to run outside a notebook. For a side project I built a badminton stroke classifier that
+              runs on-device with TensorFlow Lite and streams sensor data to a phone app. I enjoy problems where I have to understand the data before choosing a model.
             </p>
 
             <div className="pt-4">

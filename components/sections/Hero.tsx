@@ -21,8 +21,8 @@ export function Hero() {
       <div className="wrap relative grid items-center gap-14 pb-16 pt-10 md:grid-cols-[1.15fr_0.85fr] md:gap-10 md:pb-24 md:pt-20">
         <div className="order-2 md:order-1">
           <div style={d(0)} className="mb-7 inline-flex animate-rise items-center gap-2.5 rounded-full border border-sage/30 bg-sage-soft/70 px-3.5 py-1.5 text-xs font-medium text-sage">
-            <span className="h-2 w-2 animate-pulse-dot rounded-full bg-sage" />
-            Open to PhD opportunities &amp; research collaborations
+            <span className="h-2 w-2 rounded-full bg-sage" />
+            Machine learning · Deep learning · Computer vision
           </div>
 
           <h1 style={d(0.08)} className="animate-rise font-display text-[3.1rem] font-normal leading-[1.02] tracking-tight text-ink sm:text-7xl lg:text-[5.25rem]">
@@ -50,14 +50,14 @@ export function Hero() {
           </h1>
 
           <p style={d(0.16)} className="mt-8 max-w-xl animate-rise text-xl leading-relaxed text-ink">
-            I teach computers to read microscope images, so biologists can see{' '}
-            <em className="font-display text-berry">what cells are doing</em> without having to destroy them.
+            I build deep learning models for <em className="font-display text-berry">images and sensor data</em>. Most of my
+            work so far has been with microscope images of living cells.
           </p>
 
           <p style={d(0.22)} className="mt-4 max-w-xl animate-rise leading-relaxed text-ink-soft">
-            I&apos;m a Master&apos;s researcher in Biomedical Engineering at National Cheng Kung University, Taiwan, working with
-            Prof. Ting-Yuan Tu on interpretable deep learning for cell tracking, stem-cell quality checks and early outcome
-            prediction.
+            I&apos;m a Master&apos;s student in Biomedical Engineering at National Cheng Kung University, Taiwan, with a
+            bachelor&apos;s in Data Analytics. In Prof. Ting-Yuan Tu&apos;s lab I work on segmentation, tracking and image
+            classification in PyTorch, from annotating data to evaluating models.
           </p>
 
           <div style={d(0.3)} className="mt-9 flex animate-rise flex-wrap items-center gap-3">

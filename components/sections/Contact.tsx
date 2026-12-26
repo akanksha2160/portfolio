@@ -38,8 +38,8 @@ export function Contact() {
               Let&apos;s talk about cells, code, or <em className="text-[#E8B4B8]">your next project</em>.
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/75">
-              Whether you&apos;re a PI with an open position, a fellow researcher, or just curious about the work, my inbox is
-              open. I usually reply within a couple of days.
+              If you&apos;d like to talk about a role, a research idea or one of the projects here, send me an email. I usually
+              reply within a couple of days.
             </p>
 
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">

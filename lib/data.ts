@@ -1,7 +1,7 @@
 export const PERSONAL_INFO = {
   name: 'Kumari Akanksha',
   firstName: 'Akanksha',
-  title: 'Deep learning for microscopy & biomedical imaging',
+  title: 'Machine learning & deep learning',
   location: 'Tainan, Taiwan',
   email: 'kakankshatk.7@gmail.com',
   github: 'https://github.com/akanksha2160',
@@ -19,8 +19,7 @@ export const HIGHLIGHTS = [
 export const CURRENTLY = [
   { label: 'Researching', text: 'cancer spheroid invasion tracking with SAM 2.1 & SegFormer' },
   { label: 'Building', text: 'a camera-guided lab automation system (physical AI)' },
-  { label: 'Leading', text: 'the Indian Students Association at NCKU (100+ members)' },
-  { label: 'Teaching', text: 'Dynamics as a TA, Dept. of Biomedical Engineering' },
+  { label: 'Finishing', text: 'my M.S. in Biomedical Engineering (expected Jan 2027)' },
 ]
 
 export const EDUCATION = [
@@ -253,11 +252,11 @@ export const SKILLS = [
     items: ['CNNs', 'Vision Transformers', 'Transfer learning', 'Representation learning', 'Classification & regression', 'Feature selection', 'Hyperparameter optimisation'],
   },
   {
-    category: 'Biomedical & signal data',
-    items: ['Biomedical image analysis', 'Image segmentation', 'Multi-cell tracking', 'Longitudinal modelling', 'Time-series analysis', 'IMU signal processing'],
+    category: 'Computer vision & signal data',
+    items: ['Image segmentation', 'Multi-object tracking', 'Biomedical image analysis', 'Longitudinal modelling', 'Time-series analysis', 'IMU signal processing'],
   },
   {
-    category: 'Trustworthy evaluation',
+    category: 'Evaluation & interpretability',
     items: ['Grad-CAM', 'Group-aware CV', 'Leave-one-cluster-out', 'Leakage prevention', 'Independent holdout', 'ROC-AUC', 'Dice'],
   },
   {
